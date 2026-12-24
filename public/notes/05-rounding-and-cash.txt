@@ -1,0 +1,2 @@
+# Rounding and cash
+With cash it is normal to round up to the nearest note. The difference is small and saves the server hunting for change.

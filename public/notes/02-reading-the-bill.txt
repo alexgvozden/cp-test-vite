@@ -1,0 +1,2 @@
+# Reading the bill
+Tip on the subtotal rather than the total, so tax and fees are not tipped twice. Most bills print the subtotal separately.

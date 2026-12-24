@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-01",
+  "countries": [
+    { "name": "United States", "typical": "18–20%", "note": "Restaurants; not expected at fast-food counters." },
+    { "name": "Canada", "typical": "15–20%", "note": "Restaurants; tax is added separately." },
+    { "name": "United Kingdom", "typical": "10–15%", "note": "Often already included as a service charge." },
+    { "name": "France", "typical": "Service included", "note": "A small extra for good service is welcome." },
+    { "name": "Japan", "typical": "Not customary", "note": "Tipping can cause confusion; service is included." },
+    { "name": "Australia", "typical": "0–10%", "note": "Optional for table service." }
+  ]
+}
