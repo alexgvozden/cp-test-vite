@@ -35,6 +35,9 @@ export function formatMoney(amount: number): string {
 
 export function splitBill(bill: number, tipPercent: number, people: Person[]): SplitResult {
   const total = totalWithTip(bill, tipPercent);
+  if (people.length === 0) {
+    return { total, perPerson: 0, shares: [], largest: '' };
+  }
   const even = Math.floor((total / people.length) * 100) / 100;
   const shares: Share[] = people.map((person, index) => ({
     name: person.name,

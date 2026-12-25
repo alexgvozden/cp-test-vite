@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Fixed
+
+- Splitting the bill with no guests no longer shows an error page; the split is declined until a guest is added.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

@@ -38,6 +38,11 @@ describe('splitBill', () => {
     expect(result.largest).toBe('Guest 1');
   });
 
+  it('handles an empty guest list without throwing', () => {
+    const result = splitBill(100, 10, []);
+    expect(result).toEqual({ total: 110, perPerson: 0, shares: [], largest: '' });
+  });
+
   it('gives the rounding remainder to the last guest', () => {
     const result = splitBill(100, 10, [...guests, { id: 'guest-3', name: 'Guest 3' }]);
     expect(result.perPerson).toBe(36.66);
