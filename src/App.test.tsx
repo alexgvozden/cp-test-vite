@@ -13,6 +13,17 @@ describe('App', () => {
     expect(screen.getByText(/Per person:/)).toHaveTextContent('$37.76');
   });
 
+  it('declines to split when every guest is removed', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Guest 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Guest 2' }));
+
+    const splitButton = screen.getByRole('button', { name: 'Split the bill' });
+    expect(splitButton).toBeDisabled();
+    expect(screen.getByText(/Add at least one guest/)).toBeInTheDocument();
+  });
+
   it('adds a guest and splits three ways', () => {
     render(<App />);
 

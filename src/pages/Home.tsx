@@ -33,6 +33,10 @@ export default function Home() {
   }
 
   function handleSplit() {
+    if (people.length === 0) {
+      setResult(null);
+      return;
+    }
     setResult(splitBill(safeBill, tipPercent, people));
   }
 
@@ -103,9 +107,15 @@ export default function Home() {
         </form>
       </div>
 
-      <button type="button" className="primary" onClick={handleSplit}>
+      <button
+        type="button"
+        className="primary"
+        onClick={handleSplit}
+        disabled={people.length === 0}
+      >
         Split the bill
       </button>
+      {people.length === 0 && <p className="hint">Add at least one guest to split the bill.</p>}
 
       {result && (
         <div className="result" aria-live="polite">
