@@ -35,7 +35,10 @@ export function formatMoney(amount: number): string {
 
 /** A short message to send to the group. */
 export function groupMessage(result: SplitResult): string {
-  const first = result.shares.find((share) => share.name === 'Guest 1') as Share;
+  if (result.shares.length === 0) {
+    return `Total ${formatMoney(result.total)}.`;
+  }
+  const first = result.shares[0];
   return `Total ${formatMoney(result.total)}. ${first.name} pays ${formatMoney(first.share)}, and so does everyone else.`;
 }
 

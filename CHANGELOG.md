@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Fixed
 
 - Splitting the bill with no guests no longer shows an error page; the split is declined until a guest is added.
+- Writing a message after removing the first guest now uses whoever is still in the group instead of showing an error page.
 
 ## [0.1.0] - 2026-12-25
 

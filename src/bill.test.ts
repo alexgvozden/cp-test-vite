@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMoney, splitBill, tipAmount, totalWithTip } from './bill';
+import { formatMoney, groupMessage, splitBill, tipAmount, totalWithTip } from './bill';
 
 const guests = [
   { id: 'guest-1', name: 'Guest 1' },
@@ -55,5 +55,17 @@ describe('formatMoney', () => {
   it('formats amounts as US dollars', () => {
     expect(formatMoney(75.52)).toBe('$75.52');
     expect(formatMoney(0)).toBe('$0.00');
+  });
+});
+
+describe('groupMessage', () => {
+  it('uses the first guest even when Guest 1 was removed', () => {
+    const result = splitBill(100, 10, [{ id: 'guest-2', name: 'Guest 2' }]);
+    expect(groupMessage(result)).toBe('Total $110.00. Guest 2 pays $110.00, and so does everyone else.');
+  });
+
+  it('handles an empty guest list without throwing', () => {
+    const result = splitBill(100, 10, []);
+    expect(groupMessage(result)).toBe('Total $110.00.');
   });
 });
