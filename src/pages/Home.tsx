@@ -1,7 +1,12 @@
 import { useId, useState, type FormEvent } from 'react';
-import { formatMoney, splitBill, type Person, type SplitResult } from '../bill';
+import { formatMoney, groupMessage, inCurrency, splitBill, type Person, type SplitResult } from '../bill';
 
 const TIP_CHOICES = [15, 18, 20, 25];
+
+const CURRENCIES = [
+  { label: 'Euros', code: 'EUR', rate: 0.92 },
+  { label: 'Pounds', code: 'UK', rate: 0.79 },
+];
 
 export default function Home() {
   const [bill, setBill] = useState('64.00');
@@ -13,6 +18,8 @@ export default function Home() {
   const [nextGuest, setNextGuest] = useState(3);
   const [newName, setNewName] = useState('');
   const [result, setResult] = useState<SplitResult | null>(null);
+  const [message, setMessage] = useState('');
+  const [converted, setConverted] = useState('');
   const billId = useId();
 
   const parsed = Number.parseFloat(bill);
@@ -37,6 +44,8 @@ export default function Home() {
       setResult(null);
       return;
     }
+    setMessage('');
+    setConverted('');
     setResult(splitBill(safeBill, tipPercent, people));
   }
 
@@ -133,6 +142,21 @@ export default function Home() {
             ))}
           </ul>
           <p className="result-note">Largest share goes to {result.largest}.</p>
+          <button type="button" className="chip" onClick={() => setMessage(groupMessage(result))}>
+            Write a message
+          </button>
+          {CURRENCIES.map((currency) => (
+            <button
+              key={currency.code}
+              type="button"
+              className="chip"
+              onClick={() => setConverted(inCurrency(result.total, currency.code, currency.rate))}
+            >
+              {currency.label}
+            </button>
+          ))}
+          {message && <p>{message}</p>}
+          {converted && <p>About {converted}</p>}
         </div>
       )}
     </section>

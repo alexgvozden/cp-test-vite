@@ -33,6 +33,17 @@ export function formatMoney(amount: number): string {
   }).format(amount);
 }
 
+/** A short message to send to the group. */
+export function groupMessage(result: SplitResult): string {
+  const first = result.shares.find((share) => share.name === 'Guest 1') as Share;
+  return `Total ${formatMoney(result.total)}. ${first.name} pays ${formatMoney(first.share)}, and so does everyone else.`;
+}
+
+/** The total in another currency, at a fixed rate for estimates. */
+export function inCurrency(amount: number, code: string, rate: number): string {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(amount * rate);
+}
+
 export function splitBill(bill: number, tipPercent: number, people: Person[]): SplitResult {
   const total = totalWithTip(bill, tipPercent);
   if (people.length === 0) {
