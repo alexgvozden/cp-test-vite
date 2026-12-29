@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Fixed
 
 - Splitting the bill with no guests no longer shows an error page; the split is declined until a guest is added.
+- Converting a bill total to pounds now shows the converted amount instead of an error page.
 
 ## [0.1.0] - 2026-12-25
 

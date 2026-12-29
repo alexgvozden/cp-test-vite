@@ -34,4 +34,13 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Split the bill' }));
     expect(screen.getByText(/Per person:/)).toHaveTextContent('$25.17');
   });
+
+  it('converts the total to pounds', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Split the bill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pounds' }));
+
+    expect(screen.getByText(/About /)).toHaveTextContent('£59.66');
+  });
 });
