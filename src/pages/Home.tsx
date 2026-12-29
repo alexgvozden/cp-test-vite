@@ -5,7 +5,7 @@ const TIP_CHOICES = [15, 18, 20, 25];
 
 const CURRENCIES = [
   { label: 'Euros', code: 'EUR', rate: 0.92 },
-  { label: 'Pounds', code: 'UK', rate: 0.79 },
+  { label: 'Pounds', code: 'GBP', rate: 0.79 },
 ];
 
 export default function Home() {
