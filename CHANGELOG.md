@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- A page of picnic places, starting with the lake.
+
 ### Fixed
 
 - The picnic basket picture on the plain picnic page now loads instead of returning not found.
