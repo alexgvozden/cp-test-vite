@@ -10,6 +10,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Fixed
 
+- The Next item button on the plain picnic page now cycles back to the first item after the last one instead of showing an error.
 - The lake picture on the picnic places page now loads instead of returning not found.
 - The picnic basket picture on the plain picnic page now loads instead of returning not found.
 - Splitting the bill with no guests no longer shows an error page; the split is declined until a guest is added.

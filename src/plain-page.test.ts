@@ -18,4 +18,27 @@ describe('plain picnic page', () => {
 
     expect(existsSync(picturePath)).toBe(true);
   });
+
+  it('cycles back to the first item after the last one', () => {
+    const html = readFileSync(resolve(plainDir, 'index.html'), 'utf8');
+    const script = html.match(/<script>([\s\S]*?)<\/script>/);
+    expect(script).not.toBeNull();
+
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    document.body.innerHTML = parsed.body.innerHTML;
+    window.eval(script![1]);
+
+    const item = document.getElementById('item');
+    const next = document.getElementById('next') as HTMLButtonElement;
+    expect(item).not.toBeNull();
+
+    next.onclick!(new PointerEvent('click'));
+    expect(item!.textContent).toBe('Bread');
+    next.onclick!(new PointerEvent('click'));
+    expect(item!.textContent).toBe('Cheese');
+    next.onclick!(new PointerEvent('click'));
+    expect(item!.textContent).toBe('Blanket');
+
+    document.body.innerHTML = '';
+  });
 });

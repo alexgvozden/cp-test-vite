@@ -19,7 +19,7 @@
     var items = ['Blanket', 'Bread', 'Cheese'];
     var at = 0;
     document.getElementById('next').onclick = function () {
-      at = at + 1;
+      at = (at + 1) % items.length;
       document.getElementById('item').textContent = items[at].trim();
     };
     document.getElementById('weather').onclick = function () {
