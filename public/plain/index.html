@@ -19,8 +19,10 @@
     var items = ['Blanket', 'Bread', 'Cheese'];
     var at = 0;
     document.getElementById('next').onclick = function () {
-      at = at + 1;
-      document.getElementById('item').textContent = items[at].trim();
+      if (at < items.length - 1) {
+        at = at + 1;
+        document.getElementById('item').textContent = items[at].trim();
+      }
     };
     document.getElementById('weather').onclick = function () {
       document.getElementById('sky').textContent = 'Looking…';
