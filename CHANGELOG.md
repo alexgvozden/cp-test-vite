@@ -10,6 +10,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Fixed
 
+- The lake picture on the picnic places page now loads instead of returning not found.
 - The picnic basket picture on the plain picnic page now loads instead of returning not found.
 - Splitting the bill with no guests no longer shows an error page; the split is declined until a guest is added.
 - Converting a bill total to pounds now shows the converted amount instead of an error page.
